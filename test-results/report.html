@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Test Report - Todo App</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 20px; min-height: 100vh; }
+    .container { max-width: 1200px; margin: 0 auto; background: white; border-radius: 10px; box-shadow: 0 10px 40px rgba(0,0,0,0.2); }
+    .header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 40px; text-align: center; }
+    .header h1 { font-size: 2.5em; margin-bottom: 10px; }
+    .timestamp { font-size: 0.9em; opacity: 0.9; }
+    .summary { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; padding: 30px; background: #f8f9fa; }
+    .summary-card { text-align: center; padding: 20px; background: white; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+    .summary-card h3 { color: #666; font-size: 0.9em; text-transform: uppercase; margin-bottom: 10px; }
+    .summary-card .number { font-size: 2.5em; font-weight: bold; }
+    .summary-card.passed .number { color: #28a745; }
+    .summary-card.failed .number { color: #dc3545; }
+    .summary-card.total .number { color: #667eea; }
+    .summary-card.percentage .number { color: #764ba2; }
+    .content { padding: 30px; }
+    .content h2 { margin-bottom: 20px; color: #333; }
+    table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+    th { background: #f8f9fa; padding: 15px; text-align: left; border-bottom: 2px solid #dee2e6; font-weight: 600; color: #333; }
+    td { padding: 12px 15px; border-bottom: 1px solid #dee2e6; word-wrap: break-word; }
+    tr.pass { background: #f0fdf4; }
+    tr.fail { background: #fef2f2; }
+    .status { font-weight: bold; }
+    pre { background: #f8f9fa; padding: 8px; border-radius: 4px; font-size: 0.7em; max-width: 350px; white-space: pre-wrap; word-wrap: break-word; }
+    .footer { background: #f8f9fa; padding: 20px; text-align: center; color: #666; font-size: 0.9em; border-top: 1px solid #dee2e6; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>📊 Test Report</h1>
+      <p>Todo App - Selenium Tests</p>
+      <p class="timestamp">Generated at 26/01/2026 16:21:33</p>
+    </div>
+    <div class="summary">
+      <div class="summary-card total"><h3>Total Tests</h3><div class="number">31</div></div>
+      <div class="summary-card passed"><h3>Passed Tests</h3><div class="number">31</div></div>
+      <div class="summary-card failed"><h3>Failed Tests</h3><div class="number">0</div></div>
+      <div class="summary-card percentage"><h3>Success Rate</h3><div class="number">100%</div></div>
+    </div>
+    <div class="content">
+      <h2>Test Details</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Suite</th>
+            <th>Test</th>
+            <th>Status</th>
+            <th>Duration</th>
+            <th>Error</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="pass">
+            <td>persistence.spec.js</td>
+            <td>Should start with an empty list on first load</td>
+            <td class="status">✅ PASSED</td>
+            <td>10069ms</td>
+            <td>-</td>
+          </tr>
+          <tr class="pass">
+            <td>persistence.spec.js</td>
+            <td>Should persist todos after page reload</td>
+            <td class="status">✅ PASSED</td>
+            <td>4906ms</td>
+            <td>-</td>
+          </tr>
+          <tr class="pass">
+            <td>persistence.spec.js</td>
+            <td>Should persist completed status after page reload</td>
+            <td class="status">✅ PASSED</td>
+            <td>1676ms</td>
+            <td>-</td>
+          </tr>
+          <tr class="pass">
+            <td>persistence.spec.js</td>
+            <td>Should persist order of todos after page reload</td>
+            <td class="status">✅ PASSED</td>
+            <td>4478ms</td>
+            <td>-</td>
+          </tr>
+          <tr class="pass">
+            <td>persistence.spec.js</td>
+            <td>Should persist deletions after page reload</td>
+            <td class="status">✅ PASSED</td>
+            <td>4868ms</td>
+            <td>-</td>
+          </tr>
+          <tr class="pass">
+            <td>persistence.spec.js</td>
+            <td>Should work correctly after clearing and reloading</td>
+            <td class="status">✅ PASSED</td>
+            <td>14878ms</td>
+            <td>-</td>
+          </tr>
+          <tr class="pass">
+            <td>persistence.spec.js</td>
+            <td>Should persist todos after browser restart</td>
+            <td class="status">✅ PASSED</td>
+            <td>12057ms</td>
+            <td>-</td>
+          </tr>
+          <tr class="pass">
+            <td>persistence.spec.js</td>
+            <td>Should persist completed status after browser restart</td>
+            <td class="status">✅ PASSED</td>
+            <td>12856ms</td>
+            <td>-</td>
+          </tr>
+          <tr class="pass">
+            <td>filters.spec.js</td>
+            <td>Should show all todos when &quot;All&quot; filter is selected</td>
+            <td class="status">✅ PASSED</td>
+            <td>4598ms</td>
+            <td>-</td>
+          </tr>
+          <tr class="pass">
+            <td>filters.spec.js</td>
+            <td>Should show only active todos when &quot;Active&quot; filter is selected</td>
+            <td class="status">✅ PASSED</td>
+            <td>4686ms</td>
+            <td>-</td>
+          </tr>
+          <tr class="pass">
+            <td>filters.spec.js</td>
+            <td>Should show only completed todos when &quot;Completed&quot; filter is selected</td>
+            <td class="status">✅ PASSED</td>
+            <td>4955ms</td>
+            <td>-</td>
+          </tr>
+          <tr class="pass">
+            <td>filters.spec.js</td>
+            <td>Should switch filters correctly</td>
+            <td class="status">✅ PASSED</td>
+            <td>4960ms</td>
+            <td>-</td>
+          </tr>
+          <tr class="pass">
+            <td>filters.spec.js</td>
+            <td>Should clear completed todos when &quot;Clear Completed&quot; is clicked</td>
+            <td class="status">✅ PASSED</td>
+            <td>4938ms</td>
+            <td>-</td>
+          </tr>
+          <tr class="pass">
+            <td>filters.spec.js</td>
+            <td>Should update counts correctly when toggling todos</td>
+            <td class="status">✅ PASSED</td>
+            <td>4902ms</td>
+            <td>-</td>
+          </tr>
+          <tr class="pass">
+            <td>filters.spec.js</td>
+            <td>Should maintain filter state after adding a new todo</td>
+            <td class="status">✅ PASSED</td>
+            <td>4898ms</td>
+            <td>-</td>
+          </tr>
+          <tr class="pass">
+            <td>darkmode.spec.js</td>
+            <td>Should toggle to dark mode</td>
+            <td class="status">✅ PASSED</td>
+            <td>884ms</td>
+            <td>-</td>
+          </tr>
+          <tr class="pass">
+            <td>darkmode.spec.js</td>
+            <td>Should toggle back to light mode</td>
+            <td class="status">✅ PASSED</td>
+            <td>884ms</td>
+            <td>-</td>
+          </tr>
+          <tr class="pass">
+            <td>darkmode.spec.js</td>
+            <td>Should persist dark mode after page reload</td>
+            <td class="status">✅ PASSED</td>
+            <td>1933ms</td>
+            <td>-</td>
+          </tr>
+          <tr class="pass">
+            <td>darkmode.spec.js</td>
+            <td>Should persist light mode after page reload</td>
+            <td class="status">✅ PASSED</td>
+            <td>1934ms</td>
+            <td>-</td>
+          </tr>
+          <tr class="pass">
+            <td>darkmode.spec.js</td>
+            <td>Should switch themes correctly multiple times</td>
+            <td class="status">✅ PASSED</td>
+            <td>2591ms</td>
+            <td>-</td>
+          </tr>
+          <tr class="pass">
+            <td>darkmode.spec.js</td>
+            <td>Should change background color when toggling dark mode</td>
+            <td class="status">✅ PASSED</td>
+            <td>1735ms</td>
+            <td>-</td>
+          </tr>
+          <tr class="pass">
+            <td>darkmode.spec.js</td>
+            <td>Should retain todos when switching themes</td>
+            <td class="status">✅ PASSED</td>
+            <td>1333ms</td>
+            <td>-</td>
+          </tr>
+          <tr class="pass">
+            <td>darkmode.spec.js</td>
+            <td>Should show correct theme toggle icon</td>
+            <td class="status">✅ PASSED</td>
+            <td>888ms</td>
+            <td>-</td>
+          </tr>
+          <tr class="pass">
+            <td>darkmode.spec.js</td>
+            <td>Should show empty state correctly in dark mode</td>
+            <td class="status">✅ PASSED</td>
+            <td>1254ms</td>
+            <td>-</td>
+          </tr>
+          <tr class="pass">
+            <td>todo.spec.js</td>
+            <td>Should load the application</td>
+            <td class="status">✅ PASSED</td>
+            <td>8ms</td>
+            <td>-</td>
+          </tr>
+          <tr class="pass">
+            <td>todo.spec.js</td>
+            <td>Should show empty state when no todos</td>
+            <td class="status">✅ PASSED</td>
+            <td>16ms</td>
+            <td>-</td>
+          </tr>
+          <tr class="pass">
+            <td>todo.spec.js</td>
+            <td>Should add a new todo</td>
+            <td class="status">✅ PASSED</td>
+            <td>566ms</td>
+            <td>-</td>
+          </tr>
+          <tr class="pass">
+            <td>todo.spec.js</td>
+            <td>Should add multiple todos</td>
+            <td class="status">✅ PASSED</td>
+            <td>856ms</td>
+            <td>-</td>
+          </tr>
+          <tr class="pass">
+            <td>todo.spec.js</td>
+            <td>Should toggle todo completion</td>
+            <td class="status">✅ PASSED</td>
+            <td>278ms</td>
+            <td>-</td>
+          </tr>
+          <tr class="pass">
+            <td>todo.spec.js</td>
+            <td>Should toggle todo back to active</td>
+            <td class="status">✅ PASSED</td>
+            <td>268ms</td>
+            <td>-</td>
+          </tr>
+          <tr class="pass">
+            <td>todo.spec.js</td>
+            <td>Should delete a todo</td>
+            <td class="status">✅ PASSED</td>
+            <td>379ms</td>
+            <td>-</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="footer">
+      <p>Automatically generated by Jest • Todo App Testing</p>
+    </div>
+  </div>
+</body>
+</html>
