@@ -23,10 +23,12 @@ A modern and elegant task management application built with React, TypeScript, a
 - **CSS Variables** - Theming system
 
 ### Testing
+- **Cypress** - Modern E2E testing with interactive runner
 - **Selenium WebDriver** - E2E browser automation
 - **Jest** - Test framework
 - **ChromeDriver** - Chrome automation
 - **Page Object Model** - Test architecture pattern
+- **Mochawesome** - HTML reports for Cypress
 
 ### Architecture
 - **Clean Code** principles
@@ -88,22 +90,33 @@ npm run lint
 
 ### Testing
 ```bash
-# Run all Selenium tests
-npm run test:selenium
+# Cypress Tests
+npm run test:cypress                # Run all Cypress tests
+npm run test:cypress:todo           # Run Todo tests
+npm run test:cypress:darkmode       # Run Dark Mode tests
+npm run test:cypress:filters        # Run Filters tests
+npm run test:cypress:persistence    # Run Persistence tests
+npm run test:cypress:open           # Open Cypress Test Runner
+npm run test:cypress:report         # Run all tests with HTML report
+npm run test:cypress:clean:reports  # Clean temporary reports
+npm run test:cypress:archive:report # Archive current report to test-results with current date
 
-# Run tests in watch mode
-npm run test:selenium:watch
+# Selenium Tests
+npm run test:selenium               # Run all Selenium tests
+npm run test:selenium:watch         # Run Selenium tests in watch mode
 
-# Run specific test suite
-npx jest tests/selenium/specs/todo.spec.js --runInBand
+# Playwright Tests (coming soon)
+npm run test:playwright             # Run all Playwright tests
 ```
 
 
 ## Test Coverage
 
-The application includes **23+ automated tests** across 4 test suites:
+The application includes automated tests across multiple testing frameworks:
 
-### Basic Functionality (`todo.spec.js`)
+### Selenium Tests (`tests/selenium/specs/`)
+
+**Basic Functionality (`todo.spec.js`)**
 - ✅ Application loading
 - ✅ Empty state display
 - ✅ Add single todo
@@ -112,22 +125,98 @@ The application includes **23+ automated tests** across 4 test suites:
 - ✅ Untoggle completed todo
 - ✅ Delete todo
 
-### Filters (`filters.spec.js`)
+**Filters (`filters.spec.js`)**
 - ✅ Show all todos by default
 - ✅ Filter active todos only
 - ✅ Filter completed todos only
 - ✅ Clear completed todos
 
-### Dark Mode (`darkmode.spec.js`)
+**Dark Mode (`darkmode.spec.js`)**
 - ✅ Start in light mode
 - ✅ Toggle to dark mode
 - ✅ Toggle back to light mode
 - ✅ Verify background color changes
 
-### Persistence (`persistence.spec.js`)
+**Persistence (`persistence.spec.js`)**
 - ✅ Persist todos after page reload
 - ✅ Persist completed status
 - ✅ Show empty state on first visit
+
+### Cypress Tests (`cypress/e2e/`)
+
+**Basic Functionality (`todo.cy.js`)**
+- ✅ Load the application
+- ✅ Show empty state when no todos
+- ✅ Add a new todo
+- ✅ Mark a todo as complete
+- ✅ Delete a todo
+- ✅ Add multiple todos
+- ✅ Display correct todo count
+- ✅ Display correct filter count
+- ✅ Should filter todos correctly
+
+**Dark Mode (`darkmode.cy.js`)**
+- ✅ Should start in light mode by default
+- ✅ Should toggle dark mode
+- ✅ Should toggle back to light mode
+- ✅ Should persist dark mode after page reload
+- ✅ Should persist light mode after page reload
+- ✅ Should show correct theme toggle icon
+- ✅ Should maintain todos when switching themes
+
+**Filters (`filters.cy.js`)**
+- ✅ Should show all todos by default
+- ✅ Should show all todos when "All" filter is selected
+- ✅ Should show only active todos when "Active" filter is selected
+- ✅ Should show only completed todos when "Completed" filter is selected
+- ✅ Should switch filters correctly
+- ✅ Should add a new active todo and see it in Active filter
+- ✅ Should add a new completed todo and see it in Completed filter
+
+**Persistence (`persistence.cy.js`)**
+- ✅ Should persist todos after page reload
+- ✅ Should persist completed status after page reload
+- ✅ Should handle localStorage clear correctly
+- ✅ Should persist todos after browser restart
+- ✅ Should persist order of todos after page reload
+- ✅ Should persist deletions after page reload
+
+### Playwright Tests (coming soon)
+- Planned for comprehensive cross-browser testing
+
+
+## Testing Frameworks
+
+### Cypress
+Modern end-to-end testing framework with excellent developer experience.
+
+**Features:**
+- Interactive test runner
+- Automatic waiting
+- Time-travel debugging
+- Beautiful HTML reports with timestamps
+
+**Reports Location:** `cypress/reports/mochawesome/` or `test-results/` (if archived)
+
+### Selenium
+Industry-standard browser automation for comprehensive testing.
+
+**Features:**
+- Multiple browser support
+- Page Object Model pattern
+- Jest integration
+- Detailed test reports
+
+**Reports Location:** `test-results/`
+
+### Playwright
+Next-generation testing framework for multi-browser testing.
+
+**Features:**
+- Chromium, Firefox, WebKit support (planned)
+- Fast and reliable
+- Auto-waiting
+- Network interception
 
 
 ## Project Structure
